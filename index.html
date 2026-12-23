@@ -865,6 +865,121 @@ function toggleLike(id){
  likes=likes.includes(id)?
  likes.filter(x=>x!==id):[...likes,id];
 
+ // THREADSPACE AUTHENTICATION
+
+let authMode = "signup";
+
+function openAuth(){
+ document.getElementById("authModal").classList.add("show");
+ updateAuthUI();
+}
+
+function switchAuthMode(){
+ authMode = authMode === "signup" ? "login" : "signup";
+ updateAuthUI();
+}
+
+function updateAuthUI(){
+ const title = document.getElementById("authTitle");
+ const submit = document.getElementById("authSubmit");
+ const change = document.getElementById("authSwitch");
+
+ title.textContent =
+ authMode === "signup" ? "Create account" : "Welcome back";
+
+ submit.textContent =
+ authMode === "signup" ? "Create account" : "Log in";
+
+ change.textContent =
+ authMode === "signup"
+ ? "Already have an account? Log in"
+ : "New to THREADSPACE? Create account";
+}
+
+document.getElementById("authForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const email = document.getElementById("authEmail").value.trim();
+ const password = document.getElementById("authPassword").value;
+
+ const submit = document.getElementById("authSubmit");
+ submit.disabled = true;
+ submit.textContent = "Please wait...";
+
+ try {
+  if(authMode === "signup"){
+   const {data,error} = await sb.auth.signUp({
+    email,
+    password,
+    options:{
+     emailRedirectTo:"https://threadspace-v6jk.onrender.com"
+    }
+   });
+
+   if(error) throw error;
+
+   if(data.session){
+    toast("Account created successfully!");
+    closeModal("authModal");
+   }else{
+    toast("Check your email to verify your account.");
+   }
+
+  }else{
+   const {error} = await sb.auth.signInWithPassword({
+    email,
+    password
+   });
+
+   if(error) throw error;
+
+   toast("Welcome back to THREADSPACE!");
+   closeModal("authModal");
+  }
+
+ }catch(error){
+  toast(error.message);
+ }finally{
+  submit.disabled = false;
+  updateAuthUI();
+ }
+});
+
+async function logout(){
+ const {error} = await sb.auth.signOut();
+
+ if(error){
+  toast(error.message);
+  return;
+ }
+
+ toast("Logged out successfully.");
+ updateAuthUI();
+}
+
+sb.auth.onAuthStateChange((event,session)=>{
+ const button = document.getElementById("accountButton");
+ const logoutButton = document.getElementById("logoutButton");
+ const form = document.getElementById("authForm");
+ const switchButton = document.getElementById("authSwitch");
+
+ if(session){
+  button.textContent = "Account";
+  form.style.display = "none";
+  switchButton.style.display = "none";
+  logoutButton.style.display = "block";
+  document.getElementById("authTitle").textContent = "Your account";
+ }else{
+  button.textContent = "Log in";
+  form.style.display = "block";
+  switchButton.style.display = "block";
+  logoutButton.style.display = "none";
+  authMode = "signup";
+  updateAuthUI();
+ }
+});
+
+updateAuthUI();
  renderProducts();
 
  toast(likes.includes(id)?
