@@ -724,7 +724,17 @@ main{padding-bottom:80px}
 
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+ // THREADSPACE SUPABASE CONNECTION
+
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_PUBLISHABLE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const sb = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
 
 // Replace these image URLs with your own uploaded product pictures.
 // Example: image:"oversized-tee.jpg"
