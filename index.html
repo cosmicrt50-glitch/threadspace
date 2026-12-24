@@ -4,6 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
 <title>THREADSPACE — Fashion Finds Its Space</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -446,7 +447,7 @@ footer p {
   font-weight:800;
 }
 
-#authMessage {
+#authMessage,#storeMessage {
   font-size:11px;
   margin-top:12px;
   line-height:1.5;
@@ -459,6 +460,13 @@ footer p {
   padding:14px 0;
   border-bottom:1px solid #eee;
   font-size:12px;
+}
+
+.cart-item button {
+  background:none;
+  border:0;
+  text-decoration:underline;
+  font-size:11px;
 }
 
 .cart-total {
@@ -590,12 +598,12 @@ footer p {
     <button class="account-btn" id="accountButton" onclick="openAuth()">LOG IN</button>
     <button class="sell-btn" onclick="openStore()">OPEN A STORE</button>
     <button class="icon-btn" onclick="openCart()" aria-label="Shopping bag">
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-       stroke="currentColor" stroke-width="1.7"
-       stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 8h14l1 13H4L5 8Z"/>
-    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
-  </svg>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.7"
+           stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 8h14l1 13H4L5 8Z"/>
+        <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+      </svg>
     </button>
   </div>
 </header>
@@ -638,7 +646,10 @@ footer p {
 </section>
 
 <footer>
-  <div class="footer-brand">THREADSPACE.</div>
+  <div class="logo-area">
+    <img class="logo" src="threadspace-logo-mark(1).png" alt="THREADSPACE logo">
+    <div class="footer-brand">THREADSPACE.</div>
+  </div>
   <p>FASHION FINDS ITS SPACE.</p>
   <p>Discover. Express. Connect.</p>
   <p>© 2026 THREADSPACE. All rights reserved.</p>
@@ -738,14 +749,19 @@ footer p {
    SUPABASE CONNECTION
    ===================================== */
 
-const SUPABASE_URL = "https://ndgusfplnjejxtpjzdfu.supabase.co/rest/v1/";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_p7BFa7iXXYOQidiOYsUdbw_bQwHjS_w";
+// Your project URL, without /rest/v1/
+const SUPABASE_URL = "https://ndgusfplnjejxtpjzdfu.supabase.co";
+
+// Paste your existing SUPABASE PUBLISHABLE KEY between the quotes.
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
 let sb = null;
 
 if (
-  SUPABASE_URL !== "https://ndgusfplnjejxtpjzdfu.supabase.co/rest/v1/" &&
-  SUPABASE_PUBLISHABLE_KEY !== "sb_publishable_p7BFa7iXXYOQidiOYsUdbw_bQwHjS_w"
+  window.supabase &&
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_PUBLISHABLE_KEY !== "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE" &&
+  SUPABASE_PUBLISHABLE_KEY.trim() !== ""
 ) {
   sb = window.supabase.createClient(
     SUPABASE_URL,
@@ -828,7 +844,11 @@ let currentUser = null;
 
 function renderProducts() {
   const grid = document.getElementById("productGrid");
-  const search = document.getElementById("searchInput").value.toLowerCase();
+  const searchInput = document.getElementById("searchInput");
+
+  if (!grid || !searchInput) return;
+
+  const search = searchInput.value.toLowerCase().trim();
 
   const filtered = products.filter(product => {
     const categoryMatch =
@@ -853,7 +873,8 @@ function renderProducts() {
         <img src="${product.image}" alt="${product.name}" loading="lazy">
         <button
           class="like-btn ${likes.includes(product.id) ? "liked" : ""}"
-          onclick="toggleLike(${product.id})">
+          onclick="toggleLike(${product.id})"
+          aria-label="Like ${product.name}">
           ${likes.includes(product.id) ? "♥" : "♡"}
         </button>
       </div>
@@ -946,7 +967,7 @@ function checkoutMessage() {
 }
 
 /* =====================================
-   MODALS
+   MODALS AND NOTIFICATIONS
    ===================================== */
 
 function closeModal(id) {
@@ -976,46 +997,4 @@ function toast(message) {
     color:#fff;
     padding:13px 20px;
     font-size:12px;
-    z-index:100;
-    border-radius:3px;
-  `;
-
-  document.body.appendChild(notification);
-
-  setTimeout(() => notification.remove(),2500);
-}
-
-/* =====================================
-   AUTHENTICATION
-   ===================================== */
-
-function openAuth() {
-  if (!sb) {
-    toast("Supabase connection is not configured yet.");
-    return;
-  }
-
-  if (currentUser) {
-    const choice = confirm(
-      "You are logged in as " + currentUser.email +
-      ". Press OK to log out."
-    );
-
-    if (choice) logout();
-    return;
-  }
-
-  document.getElementById("authOverlay").classList.add("show");
-  showAuthMessage("");
-}
-
-function switchAuthMode() {
-  authMode = authMode === "login" ? "signup" : "login";
-
-  const isSignup = authMode === "signup";
-
-  document.getElementById("authTitle").textContent =
-    isSignup ? "Create account." : "Welcome back.";
-
-  document.getElementById("authSubtitle").textContent =
-    
+  
