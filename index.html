@@ -589,7 +589,14 @@ footer p {
   <div class="top-actions">
     <button class="account-btn" id="accountButton" onclick="openAuth()">LOG IN</button>
     <button class="sell-btn" onclick="openStore()">OPEN A STORE</button>
-    <button class="icon-btn" onclick="openCart()">🛍</button>
+    <button class="icon-btn" onclick="openCart()" aria-label="Shopping bag">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+       stroke="currentColor" stroke-width="1.7"
+       stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 8h14l1 13H4L5 8Z"/>
+    <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+  </svg>
+    </button>
   </div>
 </header>
 
