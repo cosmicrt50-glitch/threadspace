@@ -30,10 +30,15 @@
   box-sizing:border-box;
 }
 
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   font-family:var(--font);
   background:var(--white);
   color:var(--black);
+  padding-bottom:0;
 }
 
 button,input,textarea,select {
@@ -44,8 +49,15 @@ button {
   cursor:pointer;
 }
 
+button:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+/* HEADER */
+
 header {
-  height:76px;
+  min-height:76px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -55,18 +67,21 @@ header {
   top:0;
   background:#fff;
   z-index:20;
+  gap:20px;
 }
 
 .logo-area {
   display:flex;
   align-items:center;
   gap:10px;
+  flex-shrink:0;
 }
 
 .logo {
   width:37px;
   height:37px;
   object-fit:contain;
+  display:block;
 }
 
 .brand {
@@ -97,24 +112,17 @@ nav a:hover {
   display:flex;
   align-items:center;
   gap:10px;
+  flex-shrink:0;
 }
 
-.account-btn,.sell-btn {
+.account-btn {
   border:1px solid #000;
   padding:11px 15px;
   font-size:11px;
   font-weight:800;
   border-radius:3px;
-}
-
-.account-btn {
   background:#fff;
   color:#000;
-}
-
-.sell-btn {
-  background:#000;
-  color:#fff;
 }
 
 .icon-btn {
@@ -123,7 +131,13 @@ nav a:hover {
   padding:10px 12px;
   font-size:17px;
   border-radius:3px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#000;
 }
+
+/* HERO */
 
 .hero {
   background:#080808;
@@ -159,12 +173,14 @@ nav a:hover {
   color:#aaa;
   font-size:13px;
   margin-top:22px;
+  line-height:1.6;
 }
 
 .hero-actions {
   display:flex;
   gap:12px;
   margin-top:30px;
+  flex-wrap:wrap;
 }
 
 .primary-btn,.secondary-btn {
@@ -184,6 +200,8 @@ nav a:hover {
   background:transparent;
   color:#fff;
 }
+
+/* PRODUCTS */
 
 .section {
   padding:55px 6%;
@@ -245,6 +263,7 @@ nav a:hover {
   outline:none;
   width:100%;
   font-size:12px;
+  background:transparent;
 }
 
 .products {
@@ -268,6 +287,7 @@ nav a:hover {
   width:100%;
   height:100%;
   object-fit:cover;
+  display:block;
   transition:transform .3s;
 }
 
@@ -334,6 +354,8 @@ nav a:hover {
   font-size:13px;
 }
 
+/* FOOTER */
+
 footer {
   background:#080808;
   color:#fff;
@@ -352,6 +374,8 @@ footer p {
   font-size:11px;
   margin-top:12px;
 }
+
+/* MODALS */
 
 .overlay {
   position:fixed;
@@ -453,6 +477,8 @@ footer p {
   line-height:1.5;
 }
 
+/* CART */
+
 .cart-item {
   display:flex;
   justify-content:space-between;
@@ -476,9 +502,13 @@ footer p {
   margin-top:20px;
 }
 
+/* MOBILE NAV */
+
 .mobile-nav {
   display:none;
 }
+
+/* TABLET */
 
 @media(max-width:850px) {
   nav {
@@ -504,26 +534,35 @@ footer p {
   }
 }
 
+/* PHONE */
+
 @media(max-width:480px) {
   header {
     padding:0 4%;
+    min-height:65px;
     height:65px;
+    gap:8px;
+  }
+
+  .logo-area {
+    gap:7px;
   }
 
   .brand {
-    font-size:17px;
+    font-size:16px;
+    letter-spacing:-.8px;
   }
 
   .logo {
-    width:31px;
-    height:31px;
+    width:30px;
+    height:30px;
   }
 
   .top-actions {
     gap:6px;
   }
 
-  .account-btn,.sell-btn {
+  .account-btn {
     padding:10px 9px;
     font-size:9px;
   }
@@ -582,9 +621,11 @@ footer p {
 
 <body>
 
+<!-- HEADER -->
+
 <header>
   <div class="logo-area">
-    <img class="logo" src="threadspace-logo-mark(1).png" alt="THREADSPACE logo">
+    <img class="logo" src="threadspace-logo-black.png" alt="THREADSPACE logo">
     <span class="brand">THREADSPACE.</span>
   </div>
 
@@ -596,7 +637,7 @@ footer p {
 
   <div class="top-actions">
     <button class="account-btn" id="accountButton" onclick="openAuth()">LOG IN</button>
-    <button class="sell-btn" onclick="openStore()">OPEN A STORE</button>
+
     <button class="icon-btn" onclick="openCart()" aria-label="Shopping bag">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="1.7"
@@ -608,20 +649,31 @@ footer p {
   </div>
 </header>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
   <div class="hero-label">FASHION FINDS ITS SPACE.</div>
+
   <h1>Find your fit.<br><span>Define your space.</span></h1>
+
   <p>Discover unique pieces. Explore independent sellers. Own your style.</p>
 
   <div class="hero-actions">
-    <button class="primary-btn" onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">
+    <button class="primary-btn"
+      onclick="document.getElementById('explore').scrollIntoView({behavior:'smooth'})">
       EXPLORE FASHION
     </button>
-    <button class="secondary-btn" onclick="openStore()">OPEN A STORE</button>
+
+    <button class="secondary-btn" onclick="openStore()">
+      OPEN A STORE
+    </button>
   </div>
 </section>
 
+<!-- EXPLORE -->
+
 <section class="section" id="explore">
+
   <div class="section-heading">
     <div>
       <h2>Explore fashion.</h2>
@@ -631,7 +683,8 @@ footer p {
 
   <div class="search-box">
     <span>⌕</span>
-    <input id="searchInput" type="text" placeholder="Search products..." oninput="renderProducts()">
+    <input id="searchInput" type="text"
+      placeholder="Search products..." oninput="renderProducts()">
   </div>
 
   <div class="categories" id="categories">
@@ -643,17 +696,23 @@ footer p {
   </div>
 
   <div class="products" id="productGrid"></div>
+
 </section>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="logo-area">
     <img class="logo" src="threadspace-logo-mark(1).png" alt="THREADSPACE logo">
     <div class="footer-brand">THREADSPACE.</div>
   </div>
+
   <p>FASHION FINDS ITS SPACE.</p>
   <p>Discover. Express. Connect.</p>
   <p>© 2026 THREADSPACE. All rights reserved.</p>
 </footer>
+
+<!-- MOBILE NAV -->
 
 <div class="mobile-nav">
   <button onclick="location.href='#home'">⌂ HOME</button>
@@ -663,14 +722,20 @@ footer p {
 </div>
 
 <!-- AUTHENTICATION MODAL -->
+
 <div class="overlay" id="authOverlay" onclick="overlayClose(event,'authOverlay')">
   <div class="modal">
+
     <button class="close-btn" onclick="closeModal('authOverlay')">×</button>
 
     <h2 id="authTitle">Welcome back.</h2>
-    <p class="modal-subtitle" id="authSubtitle">Log in to your THREADSPACE account.</p>
+
+    <p class="modal-subtitle" id="authSubtitle">
+      Log in to your THREADSPACE account.
+    </p>
 
     <form id="authForm">
+
       <div id="nameField" style="display:none">
         <label>DISPLAY NAME</label>
         <input id="displayName" type="text" placeholder="Your name">
@@ -680,9 +745,13 @@ footer p {
       <input id="authEmail" type="email" placeholder="you@example.com" required>
 
       <label>PASSWORD</label>
-      <input id="authPassword" type="password" placeholder="Enter password" minlength="6" required>
+      <input id="authPassword" type="password"
+        placeholder="Enter password" minlength="6" required>
 
-      <button class="modal-main-btn" id="authSubmit" type="submit">LOG IN</button>
+      <button class="modal-main-btn" id="authSubmit" type="submit">
+        LOG IN
+      </button>
+
     </form>
 
     <div id="authMessage"></div>
@@ -691,18 +760,25 @@ footer p {
       <span id="switchText">Don't have an account?</span>
       <button onclick="switchAuthMode()" id="switchButton">Sign up</button>
     </div>
+
   </div>
 </div>
 
 <!-- STORE MODAL -->
+
 <div class="overlay" id="storeOverlay" onclick="overlayClose(event,'storeOverlay')">
   <div class="modal">
+
     <button class="close-btn" onclick="closeModal('storeOverlay')">×</button>
 
     <h2>Open your store.</h2>
-    <p class="modal-subtitle">Have something to sell? Start your seller application.</p>
+
+    <p class="modal-subtitle">
+      Have something to sell? Start your seller application.
+    </p>
 
     <form id="storeForm">
+
       <label>STORE NAME</label>
       <input id="storeName" type="text" placeholder="Your store name" required>
 
@@ -717,49 +793,64 @@ footer p {
       </select>
 
       <label>ABOUT YOUR STORE</label>
-      <textarea id="storeDescription" placeholder="Tell us about your store..."></textarea>
+      <textarea id="storeDescription"
+        placeholder="Tell us about your store..."></textarea>
 
-      <button class="modal-main-btn" type="submit">SUBMIT APPLICATION</button>
+      <button class="modal-main-btn" type="submit">
+        SUBMIT APPLICATION
+      </button>
+
     </form>
+
     <div id="storeMessage"></div>
+
   </div>
 </div>
 
 <!-- CART MODAL -->
+
 <div class="overlay" id="cartOverlay" onclick="overlayClose(event,'cartOverlay')">
   <div class="modal">
+
     <button class="close-btn" onclick="closeModal('cartOverlay')">×</button>
 
     <h2>Your bag.</h2>
+
     <p class="modal-subtitle">Your selected pieces.</p>
 
     <div id="cartItems"></div>
+
     <div class="cart-total">
       <span>Total</span>
       <span id="cartTotal">₦0</span>
     </div>
 
-    <button class="modal-main-btn" onclick="checkoutMessage()">CONTINUE TO CHECKOUT</button>
-    <p class="modal-subtitle" style="margin-top:12px">Checkout and payment will be added in a later development phase.</p>
+    <button class="modal-main-btn" onclick="checkoutMessage()">
+      CONTINUE TO CHECKOUT
+    </button>
+
+    <p class="modal-subtitle" style="margin-top:12px">
+      Checkout and payment will be added in a later development phase.
+    </p>
+
   </div>
 </div>
 
 <script>
+
 /* =====================================
    SUPABASE CONNECTION
    ===================================== */
 
-// Your project URL, without /rest/v1/
 const SUPABASE_URL = "https://ndgusfplnjejxtpjzdfu.supabase.co";
 
-// Paste your existing SUPABASE PUBLISHABLE KEY between the quotes.
+// REPLACE THIS WITH YOUR EXISTING PUBLISHABLE KEY.
 const SUPABASE_PUBLISHABLE_KEY = "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE";
 
 let sb = null;
 
 if (
   window.supabase &&
-  SUPABASE_URL.startsWith("https://") &&
   SUPABASE_PUBLISHABLE_KEY !== "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE" &&
   SUPABASE_PUBLISHABLE_KEY.trim() !== ""
 ) {
@@ -869,8 +960,14 @@ function renderProducts() {
 
   grid.innerHTML = filtered.map(product => `
     <div class="product-card">
+
       <div class="product-image">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+
         <button
           class="like-btn ${likes.includes(product.id) ? "liked" : ""}"
           onclick="toggleLike(${product.id})"
@@ -881,12 +978,16 @@ function renderProducts() {
 
       <div class="product-info">
         <div class="product-name">${product.name}</div>
+
         <div class="product-category">${product.category}</div>
+
         <div class="product-price">${formatPrice(product.price)}</div>
+
         <button class="add-btn" onclick="addToCart(${product.id})">
           ADD TO BAG
         </button>
       </div>
+
     </div>
   `).join("");
 }
@@ -899,6 +1000,7 @@ function filterCategory(category, button) {
   });
 
   button.classList.add("active");
+
   renderProducts();
 }
 
@@ -922,49 +1024,70 @@ function formatPrice(price) {
 
 function addToCart(id) {
   const product = products.find(item => item.id === id);
+
   if (!product) return;
 
   cart.push(product);
+
   updateCartCount();
+
   toast("Added to your bag.");
 }
 
 function updateCartCount() {
-  document.getElementById("cartCount").textContent = cart.length;
+  const count = document.getElementById("cartCount");
+
+  if (count) {
+    count.textContent = cart.length;
+  }
 }
 
 function openCart() {
   const container = document.getElementById("cartItems");
 
   if (!cart.length) {
-    container.innerHTML = '<p class="empty-message">Your bag is empty.</p>';
+    container.innerHTML =
+      '<p class="empty-message">Your bag is empty.</p>';
   } else {
     container.innerHTML = cart.map((item,index) => `
       <div class="cart-item">
+
         <div>
           <strong>${item.name}</strong><br>
           ${formatPrice(item.price)}
         </div>
-        <button onclick="removeFromCart(${index})">Remove</button>
+
+        <button onclick="removeFromCart(${index})">
+          Remove
+        </button>
+
       </div>
     `).join("");
   }
 
-  const total = cart.reduce((sum,item) => sum + item.price,0);
-  document.getElementById("cartTotal").textContent = formatPrice(total);
+  const total = cart.reduce(
+    (sum,item) => sum + item.price,
+    0
+  );
+
+  document.getElementById("cartTotal").textContent =
+    formatPrice(total);
 
   document.getElementById("cartOverlay").classList.add("show");
 }
 
 function removeFromCart(index) {
   cart.splice(index,1);
+
   updateCartCount();
+
   openCart();
 }
 
 function checkoutMessage() {
   toast("Checkout is coming in a later development phase.");
 }
+
 
 /* =====================================
    MODALS AND NOTIFICATIONS
@@ -988,6 +1111,7 @@ function toast(message) {
   const notification = document.createElement("div");
 
   notification.textContent = message;
+
   notification.style.cssText = `
     position:fixed;
     bottom:75px;
@@ -997,4 +1121,266 @@ function toast(message) {
     color:#fff;
     padding:13px 20px;
     font-size:12px;
-  
+    z-index:100;
+    border-radius:3px;
+    max-width:90%;
+    text-align:center;
+  `;
+
+  document.body.appendChild(notification);
+
+  setTimeout(() => notification.remove(),2500);
+}
+
+/* =====================================
+   AUTHENTICATION
+   ===================================== */
+
+function openAuth() {
+  if (currentUser) {
+    logout();
+    return;
+  }
+
+  document.getElementById("authMessage").textContent = "";
+  document.getElementById("authOverlay").classList.add("show");
+}
+
+function switchAuthMode() {
+  authMode = authMode === "login" ? "signup" : "login";
+
+  document.getElementById("authTitle").textContent =
+    authMode === "login" ? "Welcome back." : "Create your account.";
+
+  document.getElementById("authSubtitle").textContent =
+    authMode === "login"
+      ? "Log in to your THREADSPACE account."
+      : "Join the THREADSPACE community.";
+
+  document.getElementById("nameField").style.display =
+    authMode === "signup" ? "block" : "none";
+
+  document.getElementById("authSubmit").textContent =
+    authMode === "login" ? "LOG IN" : "CREATE ACCOUNT";
+
+  document.getElementById("switchText").textContent =
+    authMode === "login"
+      ? "Don't have an account?"
+      : "Already have an account?";
+
+  document.getElementById("switchButton").textContent =
+    authMode === "login" ? "Sign up" : "Log in";
+
+  document.getElementById("authMessage").textContent = "";
+}
+
+function updateAccountButton() {
+  const button = document.getElementById("accountButton");
+
+  if (!button) return;
+
+  button.textContent = currentUser ? "LOG OUT" : "LOG IN";
+  button.onclick = currentUser ? logout : openAuth;
+}
+
+async function logout() {
+  if (!sb) {
+    toast("Supabase connection unavailable.");
+    return;
+  }
+
+  const { error } = await sb.auth.signOut();
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  currentUser = null;
+  updateAccountButton();
+  toast("You have logged out.");
+}
+
+document.getElementById("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const message = document.getElementById("authMessage");
+  const submit = document.getElementById("authSubmit");
+
+  if (!sb) {
+    message.textContent =
+      "Supabase is not connected. Check your project key and connection.";
+    return;
+  }
+
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const displayName = document.getElementById("displayName").value.trim();
+
+  submit.disabled = true;
+  submit.textContent = "PLEASE WAIT...";
+  message.textContent = "";
+
+  try {
+    if (authMode === "signup") {
+      const { data,error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { display_name:displayName }
+        }
+      });
+
+      if (error) throw error;
+
+      if (data.session) {
+        currentUser = data.user;
+        updateAccountButton();
+
+        message.textContent = "Account created successfully.";
+
+        setTimeout(() => closeModal("authOverlay"),1200);
+      } else {
+        message.textContent =
+          "Account created. Check your email to confirm your account.";
+      }
+
+    } else {
+      const { data,error } = await sb.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      currentUser = data.user;
+      updateAccountButton();
+
+      message.textContent = "Welcome back.";
+
+      setTimeout(() => closeModal("authOverlay"),900);
+    }
+
+  } catch (error) {
+    message.textContent = error.message || "Something went wrong.";
+
+  } finally {
+    submit.disabled = false;
+    submit.textContent =
+      authMode === "login" ? "LOG IN" : "CREATE ACCOUNT";
+  }
+});
+
+/* =====================================
+   SELLER APPLICATION
+   ===================================== */
+
+document.getElementById("storeForm").addEventListener("submit", async event => {
+  event.preventDefault();
+
+  const message = document.getElementById("storeMessage");
+
+  if (!sb) {
+    message.textContent = "Supabase connection unavailable.";
+    return;
+  }
+
+  const { data:sessionData,error:sessionError } =
+    await sb.auth.getSession();
+
+  if (sessionError) {
+    message.textContent = sessionError.message;
+    return;
+  }
+
+  currentUser = sessionData.session?.user || null;
+
+  if (!currentUser) {
+    closeModal("storeOverlay");
+    openAuth();
+
+    document.getElementById("authMessage").textContent =
+      "Please log in before applying to open a store.";
+
+    return;
+  }
+
+  const storeName = document.getElementById("storeName").value.trim();
+  const storeType = document.getElementById("storeType").value;
+  const description = document.getElementById("storeDescription").value.trim();
+
+  const submit = event.target.querySelector('button[type="submit"]');
+
+  submit.disabled = true;
+  submit.textContent = "SUBMITTING...";
+  message.textContent = "";
+
+  try {
+    const { error } = await sb
+      .from("seller_applications")
+      .insert({
+        user_id:currentUser.id,
+        store_name:storeName,
+        description:`Category: ${storeType}\n${description}`,
+        status:"pending"
+      });
+
+    if (error) throw error;
+
+    message.textContent =
+      "Your application has been submitted for review.";
+
+    event.target.reset();
+    toast("Application submitted.");
+
+  } catch (error) {
+    message.textContent =
+      error.message || "Application could not be submitted.";
+
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "SUBMIT APPLICATION";
+  }
+});
+
+/* =====================================
+   SUPABASE SESSION
+   ===================================== */
+
+async function initialiseAuth() {
+  if (!sb) {
+    console.warn("Supabase is not connected.");
+    return;
+  }
+
+  try {
+    const { data,error } = await sb.auth.getSession();
+
+    if (error) throw error;
+
+    currentUser = data.session?.user || null;
+    updateAccountButton();
+
+    sb.auth.onAuthStateChange((_event,session) => {
+      currentUser = session?.user || null;
+      updateAccountButton();
+    });
+
+  } catch (error) {
+    console.error("Authentication initialisation failed:",error);
+  }
+}
+
+/* =====================================
+   INITIALISE PAGE
+   ===================================== */
+
+renderProducts();
+updateCartCount();
+initialiseAuth();
+
+</script>
+
+</body>
+</html>
+
