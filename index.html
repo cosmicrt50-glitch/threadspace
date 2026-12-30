@@ -718,7 +718,7 @@ footer p {
   <button onclick="location.href='#home'">⌂ HOME</button>
   <button onclick="location.href='#explore'">⌕ EXPLORE</button>
   <button onclick="openCart()">BAG <span id="cartCount">0</span></button>
-  <button onclick="openAuth()">◉ ACCOUNT</button>
+  <button onclick="openAccount()">◉ ACCOUNT</button>
 </div>
 
 <!-- AUTHENTICATION MODAL -->
@@ -1145,7 +1145,14 @@ function openAuth() {
   document.getElementById("authMessage").textContent = "";
   document.getElementById("authOverlay").classList.add("show");
 }
+function openAccount() {
+  if (currentUser) {
+    toast("You're already logged in.");
+    return;
+  }
 
+  openAuth();
+  }
 function switchAuthMode() {
   authMode = authMode === "login" ? "signup" : "login";
 
