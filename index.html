@@ -835,7 +835,48 @@ footer p {
 
   </div>
 </div>
+<!-- DASHBOARD MODAL -->
+<div class="overlay" id="dashboardOverlay">
+  <div class="modal">
+    <button class="close-btn"
+      onclick="closeDashboard()">×</button>
 
+    <h2>MY ACCOUNT</h2>
+    <p class="modal-subtitle">
+      YOUR SPACE ON THREADSPACE.
+    </p>
+
+    <div class="dashboard-profile">
+      <p id="dashboardName">Loading profile...</p>
+      <small id="dashboardEmail"></small>
+    </div>
+
+    <hr>
+
+    <h3>MY SHOPPING</h3>
+    <p>Wishlist: <span id="dashboardWishlist">0</span> saved items</p>
+    <p>Orders: Coming soon</p>
+
+    <hr>
+
+    <h3>SELLER CENTRE</h3>
+    <p id="dashboardApplication">
+      Checking application status...
+    </p>
+    <p id="dashboardStore"></p>
+
+    <button class="modal-main-btn"
+      onclick="closeDashboard(); document.getElementById('storeOverlay').classList.add('show')">
+      OPEN SELLER APPLICATION
+    </button>
+
+    <button class="modal-main-btn"
+      onclick="logout()">
+      LOG OUT
+    </button>
+  </div>
+</div>
+  
 <script>
 
 /* =====================================
