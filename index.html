@@ -1194,6 +1194,81 @@ function openAccount() {
 
   openAuth();
 }
+  function closeDashboard() {
+  document.getElementById("dashboardOverlay")
+    .classList.remove("show");
+}
+
+async function openDashboard() {
+  if (!currentUser) {
+    openAuth();
+    return;
+  }
+
+  const overlay = document.getElementById("dashboardOverlay");
+  overlay.classList.add("show");
+
+  document.getElementById("dashboardName").textContent =
+    currentUser.user_metadata?.display_name || "THREADSPACE MEMBER";
+
+  document.getElementById("dashboardEmail").textContent =
+    currentUser.email || "";
+
+  document.getElementById("dashboardWishlist").textContent =
+    Array.isArray(likes) ? likes.length : 0;
+
+  document.getElementById("dashboardApplication").textContent =
+    "Loading application status...";
+
+  document.getElementById("dashboardStore").textContent = "";
+
+  try {
+    const { data: profile } = await sb
+      .from("profiles")
+      .select("display_name")
+      .eq("id", currentUser.id)
+      .maybeSingle();
+
+    if (profile?.display_name) {
+      document.getElementById("dashboardName").textContent =
+        profile.display_name;
+    }
+
+    const { data: application, error: appError } = await sb
+      .from("seller_applications")
+      .select("store_name,status")
+      .eq("user_id", currentUser.id)
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+
+    if (appError) throw appError;
+
+    document.getElementById("dashboardApplication").textContent =
+      application
+        ? `Application: ${application.status.toUpperCase()} — ${application.store_name}`
+        : "You haven't submitted a seller application yet.";
+
+    const { data: store, error: storeError } = await sb
+      .from("stores")
+      .select("name,status")
+      .eq("owner_id", currentUser.id)
+      .limit(1)
+      .maybeSingle();
+
+    if (storeError) throw storeError;
+
+    document.getElementById("dashboardStore").textContent =
+      store
+        ? `My Store: ${store.name} (${store.status})`
+        : "No store available yet.";
+
+  } catch (error) {
+    console.error("Dashboard loading failed:", error);
+    document.getElementById("dashboardApplication").textContent =
+      "Couldn't load account information. Please try again.";
+}
+  
 function switchAuthMode() {
   authMode = authMode === "login" ? "signup" : "login";
 
