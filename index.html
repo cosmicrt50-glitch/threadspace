@@ -1188,12 +1188,12 @@ function openAuth() {
 }
 function openAccount() {
   if (currentUser) {
-    toast("You're already logged in.");
+    openDashboard();
     return;
   }
 
   openAuth();
-  }
+}
 function switchAuthMode() {
   authMode = authMode === "login" ? "signup" : "login";
 
@@ -1227,8 +1227,8 @@ function updateAccountButton() {
 
   if (!button) return;
 
-  button.textContent = currentUser ? "LOG OUT" : "LOG IN";
-  button.onclick = currentUser ? logout : openAuth;
+  button.textContent = currentUser ? "ACCOUNT" : "LOG IN";
+  button.onclick = currentUser ? openDashboard : openAuth;
 }
 
 async function logout() {
