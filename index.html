@@ -963,7 +963,52 @@ let products = [
     image:"https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=700"
   }
 ];
+async function loadMarketplaceProducts() {
+  if (!sb) return;
 
+  try {
+    const { data, error } = await sb
+      .from("products")
+      .select(`
+        id,
+        name,
+        description,
+        price,
+        category,
+        image_urls,
+        store_id,
+        stores (
+          id,
+          name
+        )
+      `)
+      .eq("status", "active");
+
+    if (error) throw error;
+
+    if (!data || !data.length) {
+      renderProducts();
+      return;
+    }
+
+    const realProducts = data.map(product => ({
+      id: product.id,
+      name: product.name,
+      category: product.category,
+      price: Number(product.price),
+      image: product.image_urls?.[0] || "",
+      storeId: product.store_id,
+      storeName: product.stores?.name || "THREADSPACE STORE"
+    }));
+
+    products = [...products, ...realProducts];
+
+    renderProducts();
+
+  } catch (error) {
+    console.error("Marketplace loading failed:", error);
+  }
+    }
 let activeCategory = "All";
 let likes = [];
 let cart = [];
@@ -1502,7 +1547,7 @@ async function initialiseAuth() {
 renderProducts();
 updateCartCount();
 initialiseAuth();
-
+loadMarketplaceProducts();
 </script>
 
 </body>
